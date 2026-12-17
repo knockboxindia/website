@@ -53,13 +53,20 @@ export default function ShippingPolicyPage() {
         </div>
       </div>
 
-      <div className="p-6 rounded-2xl border border-slate-200 bg-white space-y-2 text-sm text-slate-600">
-        <h2 className="text-base font-bold text-slate-900">Order Updates &amp; Tracking</h2>
+      <div className="p-6 rounded-2xl border border-slate-200 bg-white space-y-2.5 text-sm text-slate-600">
+        <h2 className="text-base font-bold text-slate-900">
+          Order Updates, Delays &amp; Lost Shipments
+        </h2>
         <p>
           Order confirmation and shipment tracking updates are shared directly on{' '}
           <strong className="text-slate-900">WhatsApp ({STORE_CONFIG.supportPhone})</strong> after
-          you place your order. For any delivery questions, email{' '}
-          <strong className="text-slate-900">{STORE_CONFIG.supportEmail}</strong>.
+          you place your order.
+        </p>
+        <p>
+          If your order is delayed beyond the estimated delivery window or appears lost in transit,
+          email <strong className="text-slate-900">{STORE_CONFIG.supportEmail}</strong> or message
+          WhatsApp <strong className="text-slate-900">{STORE_CONFIG.supportPhone}</strong> for a
+          prompt resolution or free replacement.
         </p>
       </div>
     </PolicyShell>

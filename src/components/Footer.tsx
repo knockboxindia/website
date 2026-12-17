@@ -131,12 +131,12 @@ export function Footer() {
             Stay Updated
           </h3>
           <p className="text-sm text-slate-400 mb-3">
-            Get 10% off your first order (<span className="text-white font-semibold">{STORE_CONFIG.firstOrderCode}</span>) & new drop alerts.
+            New product drops and store updates straight to your inbox.
           </p>
           {subscribed ? (
             <div className="flex items-center gap-2 text-emerald-400 text-sm font-medium bg-emerald-950/50 border border-emerald-800 rounded-lg p-3">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Subscribed! Use code {STORE_CONFIG.firstOrderCode} at checkout.</span>
+              <span>Subscribed! Thanks for joining winkbox.</span>
             </div>
           ) : (
             <form onSubmit={handleSubscribe} className="flex flex-col gap-2">
@@ -162,8 +162,9 @@ export function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-slate-800">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>
-            © 2026 {STORE_CONFIG.name} ({STORE_CONFIG.legalName}). All rights reserved.
+          <p className="text-slate-400">
+            © 2026 {STORE_CONFIG.name}. All rights reserved.{' '}
+            <span className="text-slate-500">· Operated by {STORE_CONFIG.legalName}</span>
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 text-slate-300 mr-1">

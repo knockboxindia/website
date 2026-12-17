@@ -25,6 +25,7 @@ import {
 import { STORE_CONFIG } from '@/config/store';
 import { useStore } from '@/context/StoreContext';
 import { trackMetaEvent } from '@/lib/analytics';
+import { collectCheckoutTelemetry } from '@/lib/clientTelemetry';
 import { OrderPlacedCelebration } from '@/components/OrderPlacedCelebration';
 
 type CheckoutStep = 'mobile' | 'address' | 'payment' | 'confirmed';
@@ -33,6 +34,7 @@ type PaymentMethod = 'upi' | 'card' | 'netbanking' | 'wallet' | 'cod';
 export function QuickCheckoutModal() {
   const {
     region,
+    currency,
     cart,
     cartCount,
     subtotalInr,
@@ -170,13 +172,20 @@ export function QuickCheckoutModal() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           region,
+          currency,
           paymentMethod: method,
+          sourceFlow: 'QuickCheckoutModal',
+          subtotalInr,
+          discountInr: 0,
+          promoCode: '',
+          shippingInr,
           totalInr: finalTotalInr,
           items: cart,
           customer: {
             name,
             email: email.trim() || undefined,
             phone,
+            whatsappUpdates: orderUpdates,
             pincode,
             houseNumber,
             detailedAddress,
@@ -186,6 +195,7 @@ export function QuickCheckoutModal() {
             stateRegion,
             country: region === 'IN' ? 'India' : country,
           },
+          telemetry: collectCheckoutTelemetry(),
         }),
       });
       const data = await res.json();
@@ -748,12 +758,16 @@ export function QuickCheckoutModal() {
             </button>
             <p className="text-[10px] text-center text-slate-400">
               By proceeding, you agree to winkbox’s{' '}
-              <Link href="/policies/privacy" onClick={closeAndReset} className="underline">
-                Privacy Policy
-              </Link>{' '}
-              and{' '}
               <Link href="/policies/terms" onClick={closeAndReset} className="underline">
                 Terms
+              </Link>
+              ,{' '}
+              <Link href="/policies/privacy" onClick={closeAndReset} className="underline">
+                Privacy Policy
+              </Link>
+              , and{' '}
+              <Link href="/policies/returns" onClick={closeAndReset} className="underline">
+                Returns Policy
               </Link>
               .
             </p>

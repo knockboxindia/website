@@ -15,6 +15,7 @@ import {
 import { STORE_CONFIG } from '@/config/store';
 import { useStore } from '@/context/StoreContext';
 import { trackMetaEvent } from '@/lib/analytics';
+import { collectCheckoutTelemetry } from '@/lib/clientTelemetry';
 import { OrderPlacedCelebration } from '@/components/OrderPlacedCelebration';
 
 type PaymentMethod = 'upi' | 'card' | 'cod';
@@ -23,6 +24,7 @@ export default function CheckoutPage() {
   const {
     region,
     setRegion,
+    currency,
     cart,
     subtotalInr,
     shippingInr,
@@ -134,7 +136,7 @@ export default function CheckoutPage() {
       setPromoError('');
     } else {
       setPromoApplied(false);
-      setPromoError(`Try ${STORE_CONFIG.firstOrderCode} for 10% off.`);
+      setPromoError('Invalid or expired discount code.');
     }
   };
 
@@ -157,13 +159,20 @@ export default function CheckoutPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           region,
+          currency,
           paymentMethod,
+          sourceFlow: 'CheckoutPage',
+          subtotalInr,
+          discountInr,
+          promoCode: promoApplied ? STORE_CONFIG.firstOrderCode : '',
+          shippingInr,
           totalInr: finalTotalInr,
           items: cart,
           customer: {
             name,
             email: email.trim() || undefined,
             phone,
+            whatsappUpdates: true,
             pincode,
             houseNumber,
             detailedAddress,
@@ -173,6 +182,7 @@ export default function CheckoutPage() {
             stateRegion,
             country: region === 'IN' ? 'India' : country,
           },
+          telemetry: collectCheckoutTelemetry(),
         }),
       });
       const data = await res.json();
@@ -499,6 +509,22 @@ export default function CheckoutPage() {
               ? 'Processing Order...'
               : `Complete Order · ${format(finalTotalInr)}`}
           </button>
+
+          <p className="text-xs text-center text-slate-500">
+            By placing this order, you agree to winkbox&apos;s{' '}
+            <Link href="/policies/terms" className="underline hover:text-slate-800">
+              Terms of Service
+            </Link>
+            ,{' '}
+            <Link href="/policies/privacy" className="underline hover:text-slate-800">
+              Privacy Policy
+            </Link>
+            , and{' '}
+            <Link href="/policies/returns" className="underline hover:text-slate-800">
+              Returns Policy
+            </Link>
+            .
+          </p>
         </form>
 
         {/* Order Summary */}
@@ -539,7 +565,7 @@ export default function CheckoutPage() {
                 type="text"
                 value={promoInput}
                 onChange={(e) => setPromoInput(e.target.value)}
-                placeholder="Discount code (try WINK10)"
+                placeholder="Discount code"
                 className="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs"
               />
               <button
@@ -571,8 +597,13 @@ export default function CheckoutPage() {
                 <span>Shipping</span>
                 <span>{shippingInr === 0 ? 'FREE' : format(shippingInr)}</span>
               </div>
-              <div className="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
-                <span>Total</span>
+              <div className="flex justify-between items-baseline text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                <div>
+                  <span>Total</span>
+                  <span className="block text-[11px] font-normal text-slate-400">
+                    Incl. of all taxes
+                  </span>
+                </div>
                 <span>{format(finalTotalInr)}</span>
               </div>
             </div>

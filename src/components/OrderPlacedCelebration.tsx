@@ -133,46 +133,49 @@ export function OrderPlacedCelebration({
         {isCod ? (
           <div className="space-y-3">
             <div className="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs sm:text-sm text-amber-950 font-medium leading-relaxed">
-              Please keep cash ready at delivery. Want to pay online instead?
+              {STORE_CONFIG.paymentGatewayEnabled
+                ? 'Please keep cash ready at delivery. Want to pay online instead?'
+                : `Your COD order is confirmed! Expect delivery in ${orderResult.estimatedDelivery}. Please keep ${formattedTotal} ready at delivery.`}
             </div>
 
-            {showUpiScreenshot ? (
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-center">
-                <div className="flex items-center justify-between text-xs font-extrabold text-slate-900">
-                  <span className="inline-flex items-center gap-1.5">
-                    <QrCode className="w-4 h-4 text-[#1C3454]" />
-                    Scan &amp; Pay via UPI
-                  </span>
-                  <span>{formattedTotal}</span>
-                </div>
+            {STORE_CONFIG.paymentGatewayEnabled &&
+              (showUpiScreenshot ? (
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-center">
+                  <div className="flex items-center justify-between text-xs font-extrabold text-slate-900">
+                    <span className="inline-flex items-center gap-1.5">
+                      <QrCode className="w-4 h-4 text-[#1C3454]" />
+                      Scan &amp; Pay via UPI
+                    </span>
+                    <span>{formattedTotal}</span>
+                  </div>
 
-                {/* Direct UPI QR Screenshot */}
-                <div className="w-44 h-44 mx-auto rounded-2xl border-2 border-slate-200 bg-white flex flex-col items-center justify-center gap-2 shadow-sm">
-                  <QrCode className="w-28 h-28 text-[#1C3454]" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    winkbox@upi
-                  </span>
-                </div>
+                  {/* Direct UPI QR Screenshot */}
+                  <div className="w-44 h-44 mx-auto rounded-2xl border-2 border-slate-200 bg-white flex flex-col items-center justify-center gap-2 shadow-sm">
+                    <QrCode className="w-28 h-28 text-[#1C3454]" />
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      winkbox@upi
+                    </span>
+                  </div>
 
-                <div className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-[#1C3454]">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>
-                    {capturing
-                      ? 'Capturing payment...'
-                      : 'Waiting for UPI payment — auto-confirms once paid'}
-                  </span>
+                  <div className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-[#1C3454]">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <span>
+                      {capturing
+                        ? 'Capturing payment...'
+                        : 'Waiting for UPI payment — auto-confirms once paid'}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowUpiScreenshot(true)}
-                className="w-full py-3 rounded-xl bg-[#1C3454] hover:bg-[#152842] text-white text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2"
-              >
-                <QrCode className="w-4 h-4" />
-                Pay Now via UPI
-              </button>
-            )}
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowUpiScreenshot(true)}
+                  className="w-full py-3 rounded-xl bg-[#1C3454] hover:bg-[#152842] text-white text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2"
+                >
+                  <QrCode className="w-4 h-4" />
+                  Pay Now via UPI
+                </button>
+              ))}
 
             <a
               href={whatsappUrl}
@@ -188,7 +191,7 @@ export function OrderPlacedCelebration({
           <div className="space-y-3">
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
               Your order is confirmed! Expect delivery within{' '}
-              <strong className="text-slate-900">3–5 business days</strong>.
+              <strong className="text-slate-900">{orderResult.estimatedDelivery}</strong>.
             </div>
 
             <div className="space-y-2.5">

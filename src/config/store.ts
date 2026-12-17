@@ -2,7 +2,7 @@ import { CurrencyCode, ProductCategory, TemplateSectionConfig } from '@/lib/type
 
 export const STORE_CONFIG = {
   name: 'winkbox',
-  legalName: 'Asellus LLP',
+  legalName: 'Sanskar Yadav',
   tagline: 'Smart everyday finds, delivered honestly.',
   supportEmail: 'support@winkbox.in',
   supportPhone: '+91 7828394797',

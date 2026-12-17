@@ -24,7 +24,7 @@ export function PolicyShell({
   return (
     <div className="bg-white">
       <section className="bg-[#F7F8FA] border-b border-slate-200/80">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-4">
           <nav className="flex items-center gap-2 text-xs text-slate-400">
             <Link href="/" className="hover:text-slate-700">
               Home
@@ -38,6 +38,7 @@ export function PolicyShell({
               {title}
             </h1>
             <p className="text-sm sm:text-base text-slate-600 mt-1.5 max-w-2xl">{subtitle}</p>
+            <p className="text-xs text-slate-400 mt-2">Last updated: December 17, 2026</p>
           </div>
 
           <div className="flex flex-wrap gap-2 pt-1">
@@ -61,7 +62,7 @@ export function PolicyShell({
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
         <div className="space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed">
           {children}
         </div>

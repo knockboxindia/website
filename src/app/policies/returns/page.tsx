@@ -49,8 +49,21 @@ export default function ReturnsPolicyPage() {
         <div className="p-6 rounded-2xl border border-slate-200 bg-white space-y-2.5 text-sm text-slate-600">
           <h2 className="text-base font-bold text-slate-900">Refunds &amp; Cancellations</h2>
           <p>
-            <strong className="text-slate-900">Refunds:</strong> Approved COD refunds are issued
-            via UPI or bank transfer within 3–5 business days after inspection.
+            <strong className="text-slate-900">Refund Initiation:</strong> Refunds are initiated
+            within <strong className="text-slate-900">24 hours of receiving</strong> the returned
+            item.
+          </p>
+          <p>
+            <strong className="text-slate-900">Refund Method:</strong> Online / prepaid orders
+            (UPI, Cards, Netbanking, Wallets) are refunded back to the{' '}
+            <strong className="text-slate-900">original payment source</strong> (typically credited
+            by your bank within 5–7 business days). COD refunds are issued via UPI or bank
+            transfer.
+          </p>
+          <p>
+            <strong className="text-slate-900">Failed Transactions:</strong> If an amount is
+            debited during a failed online transaction, it is automatically reversed to your
+            original payment source within 5–7 business days.
           </p>
           <p>
             <strong className="text-slate-900">Cancellations:</strong> Orders may be cancelled

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: '%s | winkbox',
   },
   description:
-    'Curated home, tech, beauty, outdoor, and gift finds with fast India dispatch, Cash on Delivery, UPI, and worldwide shipping.',
+    'Curated home fitness and interactive toy finds with free shipping and Cash on Delivery across India.',
 };
 
 export default function RootLayout({

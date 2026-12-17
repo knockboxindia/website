@@ -39,28 +39,24 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-      {/* Running Ticker Tape Announcement Bar */}
-      <div className="bg-[#1C3454] text-white text-[11px] sm:text-xs py-2 overflow-hidden font-medium tracking-wide">
+    <header className="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-b border-slate-200/70">
+      {/* Announcement Bar */}
+      <div className="bg-[#1C3454] text-white text-[11px] sm:text-xs py-1.5 overflow-hidden font-medium tracking-wide">
         <div className="ticker-track">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex flex-row flex-nowrap items-center shrink-0">
               {Array.from({ length: 6 }).map((_, idx) => (
                 <span
                   key={idx}
-                  className="px-5 whitespace-nowrap shrink-0 inline-flex items-center gap-2.5"
+                  className="px-6 whitespace-nowrap shrink-0 inline-flex items-center gap-3"
                 >
                   <span>Free Delivery</span>
-                  <span className="text-white/45" aria-hidden="true">
-                    •
+                  <span className="text-white/40" aria-hidden="true">
+                    ·
                   </span>
                   <span>
-                    {region === 'IN' ? 'Cash on Delivery Available' : 'Free Worldwide Shipping'}
+                    {region === 'IN' ? 'Cash on Delivery' : 'Free Global Shipping'}
                   </span>
-                  <span className="text-white/45" aria-hidden="true">
-                    •
-                  </span>
-                  <span>10% Off First Order: WINK10</span>
                 </span>
               ))}
             </div>
@@ -99,11 +95,10 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`transition-colors py-1 border-b-2 ${
-                  isActive
+                className={`transition-colors py-1 border-b-2 ${isActive
                     ? 'text-[#1C3454] border-[#1C3454]'
                     : 'text-slate-600 border-transparent hover:text-[#1C3454]'
-                }`}
+                  }`}
               >
                 {item.label}
               </Link>
@@ -136,7 +131,7 @@ export function Header() {
             type="button"
             onClick={() => setCartOpen(true)}
             aria-label="Open cart"
-            className="relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-[#1C3454] text-slate-800 hover:text-white transition-colors text-xs font-semibold cursor-pointer"
+            className="pressable relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-[#1C3454] text-slate-800 hover:text-white text-xs font-semibold cursor-pointer"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>Cart</span>

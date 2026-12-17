@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { STORE_CONFIG } from '@/config/store';
 import { trackMetaEvent } from '@/lib/analytics';
+import { captureAttributionParams } from '@/lib/clientTelemetry';
 import { formatPrice, getDefaultCurrencyForRegion } from '@/lib/currency';
 import { CartItem, CurrencyCode, RegionCode } from '@/lib/types';
 
@@ -47,6 +48,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    captureAttributionParams();
     try {
       const savedCart = localStorage.getItem(CART_KEY);
       if (savedCart) setCart(JSON.parse(savedCart));
