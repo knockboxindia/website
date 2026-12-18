@@ -49,8 +49,8 @@ export default function TermsPage() {
           </li>
           <li>
             <strong className="text-slate-900">Smart Digital Counter Thigh Trainer:</strong>{' '}
-            Designed for light-to-moderate home fitness. If you are pregnant, postpartum, or
-            recovering from injury, consult a physician before starting any exercise routine.
+            Designed for light-to-moderate home fitness. If you are pregnant or recovering from
+            injury, consult a physician before starting any exercise routine.
           </li>
         </ul>
 

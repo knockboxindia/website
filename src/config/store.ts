@@ -4,7 +4,7 @@ export const STORE_CONFIG = {
   name: 'winkbox',
   legalName: 'Sanskar Yadav',
   tagline: 'Smart everyday finds, delivered honestly.',
-  supportEmail: 'support@winkbox.in',
+  supportEmail: 'support@winkbox.co',
   supportPhone: '+91 7828394797',
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '917828394797',
   prepaidDiscountPercent: 20,
@@ -13,7 +13,7 @@ export const STORE_CONFIG = {
   businessAddress: '82 A, Galaxy Homes, Indore, Madhya Pradesh 452020, India',
   grievanceOfficer: {
     name: 'Sanskar Yadav',
-    email: 'support@winkbox.in',
+    email: 'support@winkbox.co',
     phone: '+91 7828394797',
   },
   jurisdiction: 'Indore, Madhya Pradesh, India',

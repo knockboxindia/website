@@ -6,9 +6,9 @@ export const PRODUCTS: Product[] = [
     id: 'wb-thigh-trainer',
     slug: 'thigh-trainer',
     title: 'Smart Digital Counter Thigh Trainer',
-    subtitle: '360° rotatable resistance trainer with built-in rep & calorie display',
+    subtitle: '360° rotatable resistance trainer with built-in rep & time display',
     category: 'Fitness',
-    priceInr: 699,
+    priceInr: 785,
     compareAtPriceInr: 1199,
     images: [
       {
@@ -23,7 +23,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     benefits: [
-      'Built-in smart digital counter tracks reps, workout time, and calories',
+      'Built-in smart digital counter tracks reps and workout time',
       '360° rotating TPE pads adapt comfortably to legs, arms, and core',
       'Adjustable resistance spring for beginner to intermediate home workouts',
     ],
@@ -49,7 +49,7 @@ export const PRODUCTS: Product[] = [
         alt: 'Track Your Reps – Digital LCD Counter close-up',
         eyebrow: 'Smart Tracking',
         title: 'Track Every Rep Automatically',
-        body: 'Built-in LCD screen counts reps, workout time, and calories so you can stay consistent without guessing.',
+        body: 'Built-in LCD screen counts reps and workout time so you can stay consistent without guessing.',
       },
       {
         image: '/products/thigh-trainer-exercises.jpg',
@@ -71,8 +71,8 @@ export const PRODUCTS: Product[] = [
         body: 'Beginner to advanced – grows with you as you get stronger.',
       },
       {
-        title: 'Postpartum Safe',
-        body: 'Gentle resistance for recovery – start slow, build at your pace.',
+        title: 'Gentle & Low-Impact',
+        body: 'Start at the lowest tension and build strength gradually at your own pace.',
       },
       {
         title: 'Works During TV Time',
@@ -102,7 +102,7 @@ export const PRODUCTS: Product[] = [
       {
         question: 'Can I use this trainer after pregnancy?',
         answer:
-          'Yes, it supports gentle postpartum pelvic floor and inner thigh exercises. Check with your doctor first and start on the lowest resistance.',
+          'Please consult your doctor before starting any exercise routine after pregnancy, and always begin on the lowest resistance setting.',
       },
       {
         question: 'Does it have a repetition counter?',

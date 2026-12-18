@@ -42,5 +42,5 @@ Under RBI Payment Aggregator guidelines, update these 3 policy pages before subm
    - Update the `Payment Method` badge to show accepted online methods (`UPI`, `Visa`, `Mastercard`, `RuPay`, `COD`) and display your registered legal entity name if required by the gateway.
 
 ## 5. Domain & KYC Checklist
-- Site must be live on `https://winkbox.in` (HTTPS active, no `localhost`).
-- Registered address (`82 A, Galaxy Homes, Indore, Madhya Pradesh 452020, India`), `support@winkbox.in`, and `+91 7828394797` must match your KYC documents.
+- Site must be live on `https://winkbox.co` (HTTPS active, no `localhost`).
+- Registered address (`82 A, Galaxy Homes, Indore, Madhya Pradesh 452020, India`), `support@winkbox.co`, and `+91 7828394797` must match your KYC documents.
